@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BMS গার্ডিয়ান</string>
+    <string name="status_protected">🛡️  যানবাহন সুরক্ষিত</string>
+    <string name="status_scanning">🔍  খোঁজা হচ্ছে...</string>
+    <string name="status_reconnecting">⚡  পুনরায় সংযোগ হচ্ছে...</string>
+    <string name="status_not_protected">⭕  সুরক্ষিত নয়</string>
+    <string name="status_bluetooth_off">📵  ব্লুটুথ বন্ধ</string>
+    <string name="status_attack">🚨  আক্রমণ সনাক্ত!</string>
+    <string name="btn_start">সুরক্ষা শুরু করুন</string>
+    <string name="btn_enable_bt">ব্লুটুথ চালু করুন ও শুরু করুন</string>
+    <string name="btn_stop">বন্ধ করুন</string>
+    <string name="btn_battery_setup">ব্যাটারি সেটিং সেটআপ</string>
+    <string name="subtitle">ই-রিকশা ব্যাটারি সুরক্ষা</string>
+    <string name="info_text">BMS গার্ডিয়ান আপনার ব্যাটারির ব্লুটুথ চ্যানেল ধরে রাখে, যাতে আক্রমণকারী সংযোগ করতে না পারে।</string>
+    <string name="bluetooth_off_warning">ব্লুটুথ বন্ধ আছে। শুরু করুন চাপুন।</string>
+    <string name="attack_warning">অজানা সংযোগ পাওয়া গেছে! আপনার যানবাহন পরীক্ষা করুন।</string>
+    <string name="device_label">ডিভাইস: %1$s</string>
+    <string name="mac_label">MAC: %1$s</string>
+</resources>

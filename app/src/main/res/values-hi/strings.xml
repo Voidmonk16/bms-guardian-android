@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BMS गार्जियन</string>
+    <string name="status_protected">🛡️  वाहन सुरक्षित है</string>
+    <string name="status_scanning">🔍  खोज जारी है...</string>
+    <string name="status_reconnecting">⚡  फिर से जोड़ा जा रहा है...</string>
+    <string name="status_not_protected">⭕  सुरक्षित नहीं</string>
+    <string name="status_bluetooth_off">📵  ब्लूटूथ बंद है</string>
+    <string name="status_attack">🚨  हमला पकड़ा गया!</string>
+    <string name="btn_start">सुरक्षा शुरू करें</string>
+    <string name="btn_enable_bt">ब्लूटूथ चालू करें और शुरू करें</string>
+    <string name="btn_stop">बंद करें</string>
+    <string name="btn_battery_setup">बैटरी सेटिंग सेटअप</string>
+    <string name="subtitle">ई-रिक्शा बैटरी सुरक्षा</string>
+    <string name="info_text">BMS गार्जियन आपकी बैटरी का ब्लूटूथ चैनल खुला रखता है, जिससे हमलावर कनेक्ट नहीं कर पाते और आपका वाहन बंद नहीं हो सकता।</string>
+    <string name="bluetooth_off_warning">ब्लूटूथ बंद है। शुरू करें दबाएं।</string>
+    <string name="attack_warning">अनजान कनेक्शन मिला! अपना वाहन जांचें।</string>
+    <string name="device_label">डिवाइस: %1$s</string>
+    <string name="mac_label">MAC: %1$s</string>
+</resources>

@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         BLE PERMISSIONS — Android 12+ (API 31+)
+         neverForLocation: avoids location permission for UUID-based scan
+    ════════════════════════════════════════════════════════════════════ -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_SCAN"
+        android:usesPermissionFlags="neverForLocation"
+        tools:targetApi="31" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         LEGACY BLE — API 29/30 only, not requested on API 31+
+    ════════════════════════════════════════════════════════════════════ -->
+    <uses-permission
+        android:name="android.permission.BLUETOOTH"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.BLUETOOTH_ADMIN"
+        android:maxSdkVersion="30" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="30" />
+
+    <!-- ═══════════════════════════════════════════════════════════════
+         FOREGROUND SERVICE
+         FOREGROUND_SERVICE_CONNECTED_DEVICE: mandatory for API 34+
+    ════════════════════════════════════════════════════════════════════ -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+
+    <!-- BOOT + NOTIFICATIONS -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- BLE hardware required — filters out non-BLE devices on Play Store -->
+    <uses-feature
+        android:name="android.hardware.bluetooth_le"
+        android:required="true" />
+
+    <application
+        android:name=".BmsGuardianApp"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.BMSGuardian"
+        android:allowBackup="false"
+        tools:targetApi="31">
+        <!--
+            FIX #5b: android:allowBackup="false" explicitly set.
+
+            android:dataExtractionRules covers API 31+ (cloud + D2D backup via
+            data_extraction_rules.xml, which already excludes all domains).
+            android:allowBackup="false" covers API 30 and below — without it,
+            the legacy ADB backup mechanism can extract the app's data on
+            older devices even though data_extraction_rules.xml is present
+            (that file is ignored below API 31).
+
+            Both attributes are now set so all supported API levels (29–35)
+            are protected against unintended data extraction.
+        -->
+
+        <!-- Single activity, Compose UI
+             singleTop: prevents duplicate on notification tap -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Foreground service — connectedDevice type mandatory for API 34+ -->
+        <service
+            android:name=".service.BmsGuardianService"
+            android:exported="false"
+            android:foregroundServiceType="connectedDevice" />
+
+        <!--
+            FIX #5a: android:exported changed from "false" to "true".
+
+            BOOT_COMPLETED and MY_PACKAGE_REPLACED are system-broadcast intents
+            sent by the Android OS (an external process), not by this app.
+            Android 12+ (API 31+) enforces that any <receiver> with an <intent-filter>
+            must explicitly declare android:exported — and receivers that respond to
+            system broadcasts must be exported="true", because the system is the
+            external sender.
+
+            Keeping exported="false" causes:
+              • A compile-time lint error on API 31+ builds
+              • A runtime crash on API 31+ devices (receiver silently ignored)
+              • The boot auto-restart feature to be completely broken
+
+            Security posture: BOOT_COMPLETED and MY_PACKAGE_REPLACED carry no
+            caller-supplied data and are permission-protected by the OS. The receiver
+            itself performs a BLE permission check before starting the service, so
+            there is no meaningful attack surface from exporting it.
+        -->
+        <receiver
+            android:name=".receiver.BootReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

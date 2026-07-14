@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BMS Guardian</string>
+    <string name="status_protected">🛡️  Vehicle Protected</string>
+    <string name="status_scanning">🔍  Scanning...</string>
+    <string name="status_reconnecting">⚡  Reconnecting...</string>
+    <string name="status_not_protected">⭕  Not Protected</string>
+    <string name="status_bluetooth_off">📵  Bluetooth Off</string>
+    <string name="status_attack">🚨  Attack Detected!</string>
+    <string name="btn_start">Start Protection</string>
+    <string name="btn_enable_bt">Enable Bluetooth &amp; Start</string>
+    <string name="btn_stop">Stop</string>
+    <string name="btn_battery_setup">Battery Optimization Setup</string>
+    <string name="subtitle">E-Rickshaw Battery Protection</string>
+    <string name="info_text">BMS Guardian holds your battery\'s Bluetooth channel open, blocking attackers from connecting and disabling your vehicle.</string>
+    <string name="bluetooth_off_warning">Bluetooth is off. Tap Start to enable it.</string>
+    <string name="attack_warning">Unexpected connection detected! Check your vehicle.</string>
+    <string name="device_label">Device: %1$s</string>
+    <string name="mac_label">MAC: %1$s</string>
+</resources>
