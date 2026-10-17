@@ -1,6 +1,6 @@
 # BMS Guardian
 
-**A prototype Android app defending e-rickshaws from a live Bluetooth attack affecting thousands of vehicles across India.**
+**A prototype Android app that defends e-rickshaw battery modules from a Bluetooth hijack attack.**
 
 > ⚠️ **This is a prototype.** It has not been tested on real BMS hardware. It was built to validate a defensive concept and demonstrate that the channel-lock approach is technically viable. It is not production ready and is not available on the Play Store.
 
@@ -106,8 +106,8 @@ BMS Guardian is not on the Play Store. You must build from source.
 
 **Steps**
 ```bash
-git clone https://github.com/Voidmonk16/bms-guardian.git
-cd bms-guardian
+git clone https://github.com/Voidmonk16/bms-guardian-android.git
+cd bms-guardian-android
 ```
 Open the project in Android Studio, connect your device, and run via the Run button or:
 ```bash
@@ -158,7 +158,7 @@ This project is under active development. Current state:
 - ✅ All write operations removed — app is fully passive
 - ⬜ Real BMS hardware testing
 - ⬜ Android 10 support fix
-- ⬜ Play Store release
+
 
 ---
 
@@ -189,6 +189,6 @@ Apache 2.0 — see [`LICENSE`](LICENSE).
 ## Author
 
 Muthu Vignesh S — Independent developer, Tamil Nadu, India
-Built as a proof-of-concept for responsible disclosure and defensive security research
+Built as a proof-of-concept for defensive security research.
 
 *July 2026*
